@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نُورٌ وَهُدَى - المنصة الذكية الشاملة</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIuZgtmO2LHYpSDZiNmH2K/ZiSIsCiAgInNob3J0X25hbWUiOiAi2YbZiNixIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMxZTExMmEiLAogICJ0aGVtZV9jb2xvciI6ICI2YjJkOGQiCgp9">
+    <style>
+        :root {
+            --bg-color: #1e112a;
+            --card-bg: #2d193e;
+            --text-color: #ffffff;
+            --primary-color: #e2b6ff;
+            --accent-color: #6b2d8d;
+            --ayah-bg: #38204d;
+            --border-color: #522b70;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --tab-active: #8e32b8;
+            --tab-inactive: #3a2050;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f3ebf9;
+            --card-bg: #ffffff;
+            --text-color: #2b1138;
+            --primary-color: #4a154b;
+            --accent-color: #7b2cbf;
+            --ayah-bg: #f9f2fc;
+            --border-color: #e0c8ed;
+            --shadow: rgba(123, 44, 191, 0.1);
+            --tab-active: #7b2cbf;
+            --tab-inactive: #e9d5f5;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; transition: 0.2s ease; }
+        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 15px; }
+
+        header { text-align: center; margin-bottom: 15px; width: 100%; max-width: 750px; display: flex; justify-content: space-between; align-items: center; }
+        h1 { color: var(--primary-color); font-size: 1.4rem; }
+
+        .btn-header { background: var(--card-bg); border: 1.5px solid var(--accent-color); color: var(--text-color); padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+
+        .card { background: var(--card-bg); border-radius: 12px; padding: 18px; margin-bottom: 15px; width: 100%; max-width: 750px; box-shadow: 0 4px 15px var(--shadow); border-top: 4px solid var(--accent-color); }
+
+        .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
+        .tab-btn { flex: 1 1 18%; padding: 8px 4px; border: none; border-radius: 8px; background-color: var(--tab-inactive); color: var(--text-color); font-size: 0.8rem; font-weight: bold; cursor: pointer; text-align: center; }
+        .tab-btn.active { background-color: var(--tab-active); color: #fff; }
+
+        input, select { width: 100%; padding: 10px; font-size: 0.9rem; border-radius: 8px; border: 1px solid var(--accent-color); outline: none; margin-top: 8px; background-color: var(--card-bg); color: var(--text-color); }
+        .btn-action { background-color: var(--accent-color); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 8px; width: 100%; font-size: 0.85rem; }
+
+        /* شات المساعد الذكي المطور */
+        .chat-box { height: 280px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; background: var(--ayah-bg); margin-top: 8px; }
+        .chat-msg { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; line-height: 1.6; }
+        .chat-msg.user { background: var(--accent-color); color: white; text-align: right; border-bottom-left-radius: 2px; }
+        .chat-msg.ai { background: var(--card-bg); border: 1px solid var(--border-color); text-align: right; border-bottom-right-radius: 2px; }
+        .ai-title { font-weight: bold; color: var(--primary-color); margin-bottom: 4px; font-size: 0.8rem; }
+        .ai-copy { display: inline-block; font-size: 0.7rem; color: var(--primary-color); cursor: pointer; margin-top: 6px; background: var(--ayah-bg); padding: 2px 8px; border-radius: 4px; }
+
+        .stats-grid, .juz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 6px; margin-top: 8px; }
+        .stat-card { background: var(--ayah-bg); padding: 10px; border-radius: 8px; text-align: center; font-size: 0.8rem; }
+        .juz-btn { padding: 8px; border: 1px solid var(--border-color); background: var(--ayah-bg); color: var(--text-color); border-radius: 6px; cursor: pointer; font-size: 0.75rem; text-align: center; }
+        .juz-btn.taken { background: var(--accent-color); color: white; }
+
+        .voice-rec-box { text-align: center; padding: 15px; border: 2px dashed var(--accent-color); border-radius: 8px; }
+        .mic-btn { background: #ff4d6d; color: white; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; margin-top: 8px; }
+        .quran-container { margin-top: 12px; max-height: 380px; overflow-y: auto; padding: 5px; }
+        .item-box { background: var(--ayah-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>📖 نُورٌ وَهُدَى الذكي 2.0</h1>
+            <p style="font-size: 0.75rem; opacity: 0.8;">المنصة الإسلامية الشاملة والمعززة بالذكاء</p>
+        </div>
+        <div style="display:flex; gap:5px;">
+            <button class="btn-header" onclick="requestNotificationPermission()">🔔 التنبيهات</button>
+            <button class="btn-header" onclick="toggleTheme()">☀️</button>
+        </div>
+    </header>
+
+    <div class="card">
+        <h3 style="font-size:0.95rem;">📊 إحصائياتك اليومية</h3>
+        <div class="stats-grid">
+            <div class="stat-card">الآيات المقروءة<br><b id="statAyahs" style="color:var(--primary-color);">0</b></div>
+            <div class="stat-card">السبحات<br><b id="statTasbeeh" style="color:var(--primary-color);">0</b></div>
+            <div class="stat-card">استماع (دقيقة)<br><b id="statListen" style="color:var(--primary-color);">0</b></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="tabs">
+            <button class="tab-btn active" id="btnAi" onclick="switchTab('ai')">🧠 نُور الذكي</button>
+            <button class="tab-btn" id="btnVoice" onclick="switchTab('voice')">🎙️ تصحيح</button>
+            <button class="tab-btn" id="btnGroup" onclick="switchTab('group')">👥 ختمة جماعية</button>
+            <button class="tab-btn" id="btnQuran" onclick="switchTab('quran')">📖 القرآن</button>
+            <button class="tab-btn" id="btnRadio" onclick="switchTab('radio')">📻 الإذاعة</button>
+        </div>
+
+        <!-- قسم المساعد الذكي المتقدم -->
+        <div id="aiWrapper">
+            <p style="font-size:0.85rem;">💬 تحدث مع المساعد الذكي "نُور" (احكِ له ما بقلبك أو اطلب توجيهاً إسلامياً):</p>
+            <div class="chat-box" id="chatBox">
+                <div class="chat-msg ai">
+                    <div class="ai-title">✨ المساعد نُور</div>
+                    السلام عليكم ورحمة الله وبركاته! أنا مساعدك الذكي. كيف حالم اليوم؟ يمكنك أن تحدثني عن مشاعرك، تطلب آيات وسور لطمأنينتك، أو تطلب دعاءً محداً.
+                </div>
+            </div>
+            <div style="display:flex; gap:5px; margin-top:5px;">
+                <input type="text" id="aiInput" placeholder="اكتب مشاعرك هنا (مثلاً: تعبان، خائف من الامتحان، محتاج رزق)..." onkeypress="if(event.key==='Enter') askAdvancedAi()">
+                <button class="btn-action" style="width:80px;" onclick="askAdvancedAi()">إرسال</button>
+            </div>
+        </div>
+
+        <!-- بقية الأقسام -->
+        <div id="voiceWrapper" style="display:none;">
+            <div class="voice-rec-box">
+                <p style="font-size:0.85rem;">اقرأ أي آية لتأكيد النص والتلاوة:</p>
+                <button class="mic-btn" onclick="startVoiceRecognition()">🎙️</button>
+                <p id="voiceStatus" style="font-size:0.8rem; margin-top:8px; color:var(--primary-color);">في انتظار الاستماع...</p>
+            </div>
+            <div id="voiceResult" class="item-box" style="margin-top:10px; display:none;">
+                <small>النص المسموع:</small>
+                <p id="speechText" style="font-weight:bold;"></p>
+            </div>
+        </div>
+
+        <div id="groupWrapper" style="display:none;">
+            <p style="font-size:0.85rem; font-weight:bold;">اختر أجزاءك للشاركت في الختمة الجماعية:</p>
+            <div class="juz-grid" id="juzGrid"></div>
+        </div>
+
+        <div id="quranWrapper" style="display:none;">
+            <select id="surahSelect" onchange="loadSurahText()">
+                <option value="">جاري تحميل القائمة...</option>
+            </select>
+            <div class="quran-container" id="quranDisplay"></div>
+        </div>
+
+        <div id="radioWrapper" style="display:none; text-align:center;">
+            <h3>📻 إذاعة القرآن الكريم المباشرة</h3>
+            <audio id="radioPlayer" controls style="width:100%; margin-top:10px;"></audio>
+        </div>
+    </div>
+
+    <div class="card" style="text-align:center;">
+        <h3 style="font-size:0.95rem;">📿 السبحة السريعة</h3>
+        <h2 id="tasbeehCount" style="color:var(--primary-color); font-size:2rem; margin:5px 0;">0</h2>
+        <button class="btn-action" style="width:120px;" onclick="addTasbeeh()">سبّح</button>
+    </div>
+
+    <script>
+        let stats = JSON.parse(localStorage.getItem('userStats')) || { ayahs: 0, tasbeeh: 0, listenMinutes: 0 };
+        function updateStatsUI() {
+            document.getElementById('statAyahs').innerText = stats.ayahs;
+            document.getElementById('statTasbeeh').innerText = stats.tasbeeh;
+            document.getElementById('statListen').innerText = stats.listenMinutes;
+            localStorage.setItem('userStats', JSON.stringify(stats));
+        }
+
+        function addTasbeeh() {
+            stats.tasbeeh++;
+            document.getElementById('tasbeehCount').innerText = parseInt(document.getElementById('tasbeehCount').innerText) + 1;
+            updateStatsUI();
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            ['aiWrapper', 'voiceWrapper', 'groupWrapper', 'quranWrapper', 'radioWrapper'].forEach(w => document.getElementById(w).style.display = 'none');
+            
+            document.getElementById(`btn${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add('active');
+            document.getElementById(`${tab}Wrapper`).style.display = 'block';
+
+            if(tab === 'group') renderJuzGrid();
+            if(tab === 'quran') fetchSurahs();
+            if(tab === 'radio') {
+                let radio = document.getElementById('radioPlayer');
+                radio.src = "https://stream.radiojar.com/8s443p14nuvtv";
+                radio.play();
+            }
+        }
+
+        // --- محرك الذكاء الاصطناعي المتقدم والذكي 2.0 ---
+        const smartKnowledgeBase = [
+            {
+                intents: ['قلق', 'خوف', 'خائف', 'توتر', 'متردد', 'امتحان', 'خايف'],
+                ayah: "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾ (الرعد: 28)",
+                hadith: "قال ﷺ: (احفظ الله يحفظك، احفظ الله تجده تجاهك).",
+                duaa: "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل.",
+                tip: "💡 نصيحة: توضّأ وصلِّ ركعتين بنية السكينة واقرأ سورة الشرح."
+            },
+            {
+                intents: ['حزن', 'حزين', 'مكتئب', 'ضيق', 'مغموم', 'بُكاء', 'تعبان'],
+                ayah: "﴿وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ﴾ (آل عمران: 139)",
+                hadith: "ما يصيب المسلم من نصب ولا وصب ولا همّ إلا كفّر الله به من خطاياه.",
+                duaa: "لا إله إلا أنت سبحانك إني كنت من الظالمين.",
+                tip: "💡 نصيحة: كرر الاستغفار وسورة الشرح فإن مع العسر يسراً."
+            },
+            {
+                intents: ['رزق', 'مال', 'دين', 'فقر', 'شغل', 'وظيفة', 'عمل'],
+                ayah: "﴿وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا * وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾",
+                hadith: "قال ﷺ: (لو أنكم تتوكلون على الله حق توكله لرزقكم كما يرزق الطير).",
+                duaa: "اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك.",
+                tip: "💡 نصيحة: عليك بصلاة الفجر في وقتها وكثرة الاستغفار والتصدق."
+            },
+            {
+                intents: ['توبة', 'ذنب', 'معصية', 'غلطت', 'أذنبت', 'استغفار'],
+                ayah: "﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ﴾",
+                hadith: "التائب من الذنب كمن لا ذنب له.",
+                duaa: "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.",
+                tip: "💡 نصيحة: أتبع السيئة الحسنة تمحُها، صلّ ركعتي توبة الآن."
+            },
+            {
+                intents: ['مرض', 'مريض', 'ألم', 'وجع', 'شفاء'],
+                ayah: "﴿وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ﴾ (الشعراء: 80)",
+                hadith: "ضع يدك على الذي يؤلم من جسدك وقل: باسم الله (ثلاثاً)، وقل (سبعاً): أعوذ بالله وقدرته من شر ما أجد وأحاذر.",
+                duaa: "اللهم رب الناس أذهب البأس، اشفِ أنت الشافي لا شفاء إلا شفاؤك.",
+                tip: "💡 نصيحة: اقرأ سورة الفاتحة على ماء واشربه بنية الشفاء."
+            }
+        ];
+
+        function askAdvancedAi() {
+            let input = document.getElementById('aiInput').value.trim();
+            if (!input) return;
+
+            let chatBox = document.getElementById('chatBox');
+            chatBox.innerHTML += `<div class="chat-msg user">${input}</div>`;
+            document.getElementById('aiInput').value = '';
+
+            // البحث الذكي في النوايا
+            let matched = smartKnowledgeBase.find(item => 
+                item.intents.some(intent => input.toLowerCase().includes(intent))
+            );
+
+            let responseText = "";
+            if (matched) {
+                responseText = `
+                    📖 <b>الآية الكريمة:</b><br>${matched.ayah}<br><br>
+                    ✨ <b>من السنة النبوية:</b><br>${matched.hadith}<br><br>
+                    🤲 <b>الدعاء المستحب:</b><br>"${matched.duaa}"<br><br>
+                    ${matched.tip}
+                `;
+            } else {
+                responseText = `
+                    أهلاً بك يا أخي/أختي! تسعدني مساعدتك.<br>
+                    قال الله تعالى: ﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ﴾.<br><br>
+                    🤲 <b>دعاء شامل للراحة والتوفيق:</b><br>"اللهم اهدني وسددني، واشرح لي صدري ويسر لي أمري".<br><br>
+                    💡 يمكنك أن تطلب مني أذكاراً، أو تسأل عن حالة معينة كـ (الخوف، الرزق، التوبة، الشفاء).
+                `;
+            }
+
+            setTimeout(() => {
+                let aiMsgId = 'msg_' + Date.now();
+                chatBox.innerHTML += `
+                    <div class="chat-msg ai" id="${aiMsgId}">
+                        <div class="ai-title">✨ المساعد نُور</div>
+                        ${responseText}
+                        <br>
+                        <span class="ai-copy" onclick="copyAiResponse('${aiMsgId}')">📋 نسخ الرد</span>
+                    </div>
+                `;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 300);
+        }
+
+        function copyAiResponse(id) {
+            let text = document.getElementById(id).innerText.replace('✨ المساعد نُور', '').replace('📋 نسخ الرد', '');
+            navigator.clipboard.writeText(text);
+            alert('تم نسخ الرد بنجاح! 📋');
+        }
+
+        // --- باقي الوظائف البرمجية ---
+        function startVoiceRecognition() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('متصفحك لا يدعم خاصية الصوت.');
+                return;
+            }
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ar-SA';
+            document.getElementById('voiceStatus').innerText = "جاري الاستماع... اتلُ الآية.";
+            recognition.start();
+
+            recognition.onresult = function(e) {
+                let text = e.results[0][0].transcript;
+                document.getElementById('voiceStatus').innerText = "تم الالتقاط!";
+                document.getElementById('voiceResult').style.display = 'block';
+                document.getElementById('speechText').innerText = `"${text}"`;
+            };
+        }
+
+        function renderJuzGrid() {
+            let grid = document.getElementById('juzGrid');
+            let savedJuz = JSON.parse(localStorage.getItem('groupJuz')) || [];
+            grid.innerHTML = '';
+            for(let i = 1; i <= 30; i++) {
+                let isTaken = savedJuz.includes(i);
+                grid.innerHTML += `<div class="juz-btn ${isTaken ? 'taken' : ''}" onclick="toggleJuz(${i})">الجزء ${i} <br>${isTaken ? '✔️ محجوز' : 'متاح'}</div>`;
+            }
+        }
+
+        function toggleJuz(num) {
+            let savedJuz = JSON.parse(localStorage.getItem('groupJuz')) || [];
+            savedJuz = savedJuz.includes(num) ? savedJuz.filter(j => j !== num) : [...savedJuz, num];
+            localStorage.setItem('groupJuz', JSON.stringify(savedJuz));
+            renderJuzGrid();
+        }
+
+        function fetchSurahs() {
+            let select = document.getElementById('surahSelect');
+            if (select.children.length > 1) return;
+            fetch('https://api.alquran.cloud/v1/surah')
+                .then(res => res.json())
+                .then(data => {
+                    select.innerHTML = '<option value="">-- اختر السورة --</option>';
+                    data.data.forEach(s => { select.innerHTML += `<option value="${s.number}">${s.number}. ${s.name}</option>`; });
+                });
+        }
+
+        function loadSurahText() {
+            let val = document.getElementById('surahSelect').value;
+            if(!val) return;
+            fetch(`https://api.alquran.cloud/v1/surah/${val}`)
+                .then(res => res.json())
+                .then(data => {
+                    let html = '<div style="line-height:2; font-size:1.2rem;">';
+                    data.data.ayahs.forEach(a => { html += `${a.text} ﴿${a.numberInSurah}﴾ `; });
+                    html += '</div>';
+                    document.getElementById('quranDisplay').innerHTML = html;
+                    stats.ayahs += data.data.ayahs.length;
+                    updateStatsUI();
+                });
+        }
+
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        new Notification("نُورٌ وَهُدَى", { body: "تم تفعيل التنبيهات بنجاح!" });
+                    }
+                });
+            }
+        }
+
+        function toggleTheme() {
+            document.body.getAttribute('data-theme') === 'light' ? document.body.removeAttribute('data-theme') : document.body.setAttribute('data-theme', 'light');
+        }
+
+        updateStatsUI();
+    </script>
+</body>
+</html>
